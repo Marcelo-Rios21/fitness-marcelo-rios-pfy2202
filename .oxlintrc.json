@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "oxc"],
-  "ignorePatterns": ["public/mockServiceWorker.js"],
+  "ignorePatterns": [
+    "public/mockServiceWorker.js",
+    "cypress/screenshots/**",
+    "cypress/videos/**",
+    "cypress/downloads/**"
+  ],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
@@ -10,5 +15,16 @@
         "allowConstantExport": true
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["cypress/**/*.cy.js"],
+      "globals": {
+        "cy": "readonly",
+        "describe": "readonly",
+        "it": "readonly",
+        "beforeEach": "readonly"
+      }
+    }
+  ]
 }
