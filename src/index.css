@@ -1,9 +1,15 @@
 :root {
   font-family: Arial, Helvetica, sans-serif;
-  color: #1f2937;
-  background-color: #f8fafc;
+  color: #1e293b;
+  background: #f1f5f9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --primary: #166534;
+  --primary-dark: #14532d;
+  --surface: #ffffff;
+  --border: #dbe3e9;
+  --muted: #475569;
 }
 
 * {
@@ -14,4 +20,24 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #15803d;
+  outline-offset: 4px;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
 }
